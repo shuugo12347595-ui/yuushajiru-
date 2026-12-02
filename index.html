@@ -7330,7 +7330,7 @@ const BSET4={
   fjil:{slash:'#e6f0ff',fan:'断空斬',blink:'影走り',forms:[
     {near:['j_combo3','j_mikazuki','j_souten','j_tsubame','j_hakou','j_kabuto'],far:['j_dankuu','j_light','j_ryusui','j_kenki','j_hien']},
     {near:['j_combo3','j_souten','j_mikazuki','j_senpu','j_kabuto','j_tsubame'],far:['j_dankuu','j_soukou','j_light','j_wind','j_enchant'],ult:'j_soukyu'}]},
-  mjil:{slash:'#ff6a8a',fan:'断空斬',blink:'影走り',forms:[{near:['j_combo3','j_souten','j_mikazuki','j_kabuto','j_tsubame','j_senpu'],far:['j_dankuu','j_kage','j_fire','j_light','j_kenki','j_enchant','j_stone'],ult:'j_soukyu'}]}};
+  mjil:{slash:'#ff6a8a',fan:'断空斬',blink:'影走り',forms:[{near:['j_combo3','j_souten','j_mikazuki','j_kabuto','j_tsubame','j_senpu'],far:['j_dankuu','j_fire','j_light','j_kenki','j_enchant','j_stone'],ult:'j_soukyu'}]}};
 function bset4Apply(type){const d=EDEF[type],S=BSET4[type];if(!d||!S)return;const names=f=>{const o={fan:S.fan,blink:S.blink};for(const k of[...f.near,...f.far,...(f.ult?[f.ult]:[])])o[k]=MV4[k].n;if(f.ult)o.charge=MV4[f.ult].n+' 充填……！';return o};
   const f0=S.forms[0];d.subsNear=f0.near;d.subsFar=f0.far;d.subNames=names(f0);d.subsLow=null;if(S.boltCol)d.boltCol=S.boltCol;d.bset4=type;d.noBorrow=0;
   if(d.forms)S.forms.forEach((f,i)=>{if(i&&d.forms[i]){d.forms[i].subsNear=f.near;d.forms[i].subsFar=f.far;d.forms[i].subNames=names(f)}});}
@@ -7660,7 +7660,7 @@ const BUGFB={
     mv:[['swing','魔剣の 一閃'],['combo','魔王の 連撃'],['burst','魔王の 威圧'],['rain','闇の 雨'],['meteor','終焉の 星'],['blink','魔影移し'],['fan','黒炎の 扇']],
     mesh:()=>makeHumanoid({skin:'#ecd8cc',eye:'#c01828',hair:'#d8d4e4',tunic:'#2a1620',pants:'#1a0e14',boots:'#1a0e14',sleeve:'#3a1a24',glove:'#1a0e14',belt:'#c9a33a',buckle:'#7a1020',cape:'#1a0e14',weapon:'long',scale:1.5})},
   ejil4:{name:'勇者ジル',hp:9999,atk:1500,def:900,col:'#9fd0ff',mv:['j_souga','j_souren','j_kabuto','j_senpu','j_soukou','j_hien','j_fire','j_kage'],mesh:()=>makeJilFF7()},
-  mjil:{name:'魔王ジル',hp:9999,atk:3000,def:1500,col:'#ff3a6a',mv:['j_shinsoku','j_souten','j_mikazuki','j_kabuto','j_tsubame','j_senpu','j_dankuu','j_kage','j_fire','j_light','j_kenki','j_enchant','j_stone'],
+  mjil:{name:'魔王ジル',hp:9999,atk:3000,def:1500,col:'#ff3a6a',mv:['j_shinsoku','j_souten','j_mikazuki','j_kabuto','j_tsubame','j_senpu','j_dankuu','j_fire','j_light','j_kenki','j_enchant','j_stone'],
     mesh:()=>{const k=makeJilFF7();for(const m of k.mats||[]){if(!m.color)continue;const c=m.color.getHexString();if(c==='2f56c8'||c==='1d3a8f')m.color.set('#4a48c0');else if(c==='2f5fbf'||c==='22479a')m.color.set('#1a0e14');else if(c==='c8322b')m.color.set('#a01428');else if(c==='ecebe4')m.color.set('#2a0e18')}return k}},
   vanicia:{name:'暴食のヴァニシア',hp:9999,atk:1020,def:210,col:'#ff2040',mv:[['combo','拳の 二連撃'],['pull','暴食ラリアット'],['summon','呼び寄せ'],['vortex','飢餓の渦'],['ranbu','暴食乱舞']],
     mesh:()=>makeHumanoid({skin:'#f4dcd4',eye:'#e02838',hair:'#b0182a',tunic:'#6a0c18',pants:'#1a0e14',boots:'#1a0e14',sleeve:'#8a1020',glove:'#f4dcd4',belt:'#d8b048',buckle:'#e02838',scale:1.35})},
